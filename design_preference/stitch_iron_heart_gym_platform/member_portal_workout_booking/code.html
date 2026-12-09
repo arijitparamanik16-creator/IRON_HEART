@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Booking — IRON HEART Member Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B91C1C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#7F1D1D',
+        'on-primary-container': '#FEE2E2',
+        'secondary': '#4B41E1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#2E268A',
+        'on-secondary-container': '#E2DFFF',
+        'tertiary': '#732EE4',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#43188A',
+        'on-tertiary-container': '#EADDFF',
+        'background': '#121317',
+        'on-background': '#F5F2EB',
+        'surface': '#121317',
+        'surface-dim': '#0D0E12',
+        'surface-bright': '#2A2C34',
+        'surface-container-lowest': '#0D0E12',
+        'surface-container-low': '#1A1B20',
+        'surface-container': '#212329',
+        'surface-container-high': '#2B2D35',
+        'surface-container-highest': '#363842',
+        'on-surface': '#F5F2EB',
+        'on-surface-variant': '#C7C2B8',
+        'outline': '#5E606B',
+        'outline-variant': '#33353F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#450A0A',
+        'on-error-container': '#FEE2E2',
+        'focus-ring': '#8582FF',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Portal Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCivhB9bDRlxFhXhP6gZyyhv5Z0Gjpax_9OX_dOKgPmazmCIJWJS4oKaVTS_V_wrmW_F6KXE_eUavZ_wUNfXKNuTdr4H-B0--6l84Fa8SESlGuFFR2nPa37fJ09ub2uuTOuHmqAcAPmAEfPowtWYgpaB1m4zRd2s76yULC82HISdqBZobNWLoVllTJjtDwk8ZS8NSeJhsysUirXcPljA_eQFEcwqosKhlD3EgpRH2rnlOM6LLRE7A" alt="Rohan Deshmukh" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+        <div>
+          <p class="font-title text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Rohan Deshmukh</p>
+          <p class="text-body-sm text-on-surface-variant font-mono" data-design-text-token="body-sm">IH-1042</p>
+        </div>
+      </div>
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-gutter-sm py-1 rounded-full font-label text-label-md">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-md">Quarterly Active</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Club Announcement -->
+      <section aria-label="Gym announcement" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-tertiary-container text-title-lg mt-0.5" aria-hidden="true">campaign</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sunday Deadlift Clinic • 08:30 AM</p>
+          <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Coach Meera is running technique checks on Platforms 1–4. Bring lifting belts.</p>
+        </div>
+      </section>
+
+      <!-- Booking Confirmed Card -->
+      <section aria-label="Confirmed workout booking" class="bg-success-container border border-success rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 bg-surface-container-lowest text-on-success-container px-gutter-sm py-1 rounded-full font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md">Booking Confirmed</span>
+          </span>
+          <span class="font-mono text-mono-md text-on-success-container tabular-nums" data-design-text-token="mono-md">PASS #409</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile uppercase text-on-success-container tabular-nums" data-design-text-token="headline-lg-mobile">Today • 06:00 AM – 07:00 AM</h2>
+          <p class="text-body-sm text-on-success-container mt-gutter-xs" data-design-text-token="body-sm">Strength &amp; Barbell Hall • Check in at front desk 10 min early</p>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-success">
+          <span class="text-body-sm text-on-success-container tabular-nums" data-design-text-token="body-sm">Spot 14 of 20</span>
+          <button type="button" class="bg-surface-container-lowest text-on-surface px-gutter-md py-1.5 rounded font-label text-label-md hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+            Cancel Slot
+          </button>
+        </div>
+      </section>
+
+      <!-- Date Selector & Available Slots -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg-mobile uppercase text-on-surface" data-design-text-token="headline-lg-mobile">Daily Workout Slots</h1>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tue, Dec 08</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <!-- Slot Full -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md opacity-85">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">07:00 AM – 08:00 AM</h3>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label text-label-md">
+                  <span data-design-text-token="label-md">Slot Full</span>
+                </span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">20 / 20 booked • Coach Meera</p>
+            </div>
+            <button type="button" disabled data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" class="bg-surface-container-highest text-on-surface-variant border border-outline-variant px-gutter-md py-2 rounded font-label text-label-md cursor-not-allowed">
+              <span data-design-text-token="label-md">Full</span>
+            </button>
+          </article>
+
+          <!-- Available Slot 1 -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">05:30 PM – 06:30 PM</h3>
+              <p class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">14 / 20 booked • 6 spots left</p>
+            </div>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bg-primary text-on-primary px-gutter-md py-2 rounded font-label text-label-md hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span data-design-text-token="label-md">Book Slot</span>
+            </button>
+          </article>
+
+          <!-- Available Slot 2 -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">07:00 PM – 08:00 PM</h3>
+              <p class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">11 / 20 booked • 9 spots left</p>
+            </div>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bg-primary text-on-primary px-gutter-md py-2 rounded font-label text-label-md hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span data-design-text-token="label-md">Book Slot</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Mobile Bottom Nav -->
+    <nav aria-label="Member Portal Navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto h-16 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-3">
+      <a href="#book" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-on-surface border-t-2 border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+        <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_today</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Book Slot</span>
+      </a>
+      <a href="#plans" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">card_membership</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Plans</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Account</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

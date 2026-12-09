@@ -1,0 +1,30 @@
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/commissioner/400.css';
+@import '@fontsource/commissioner/500.css';
+@import '@fontsource/commissioner/600.css';
+@import '@fontsource/commissioner/700.css';
+@import '@fontsource/source-code-pro/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: no-preference) {
+  .member-hero-photos {
+    animation: member-hero-slide 18s ease-in-out infinite;
+  }
+
+  .member-hero-photos[data-paused='true'] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes member-hero-slide {
+  0%, 29% { transform: translateX(0); }
+  33.333%, 62.333% { transform: translateX(-100%); }
+  66.667%, 95.667% { transform: translateX(-200%); }
+  /* The final frame repeats the first photo so the loop resets seamlessly. */
+  100% { transform: translateX(-300%); }
+}

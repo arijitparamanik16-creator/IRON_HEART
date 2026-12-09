@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Sign-In — IRON HEART</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B91C1C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#7F1D1D',
+        'on-primary-container': '#FEE2E2',
+        'secondary': '#4B41E1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#2E268A',
+        'on-secondary-container': '#E2DFFF',
+        'tertiary': '#732EE4',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#43188A',
+        'on-tertiary-container': '#EADDFF',
+        'background': '#121317',
+        'on-background': '#F5F2EB',
+        'surface': '#121317',
+        'surface-dim': '#0D0E12',
+        'surface-bright': '#2A2C34',
+        'surface-container-lowest': '#0D0E12',
+        'surface-container-low': '#1A1B20',
+        'surface-container': '#212329',
+        'surface-container-high': '#2B2D35',
+        'surface-container-highest': '#363842',
+        'on-surface': '#F5F2EB',
+        'on-surface-variant': '#C7C2B8',
+        'outline': '#5E606B',
+        'outline-variant': '#33353F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#450A0A',
+        'on-error-container': '#FEE2E2',
+        'focus-ring': '#8582FF',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-gutter-md py-gutter-lg max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="#back" class="inline-flex items-center gap-1.5 text-label-lg text-on-surface-variant hover:text-on-surface rounded px-1 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">fitness_center</span>
+        </span>
+        <span class="font-headline text-headline-sm uppercase text-on-surface" data-design-text-token="headline-sm">IRON HEART</span>
+      </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="my-auto py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-md-mobile uppercase text-on-surface" data-design-text-token="display-md-mobile">Member Portal Sign-In</h1>
+        <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Sign in with Google or verify your Gmail address with a 6-digit one-time code to manage your plan and book workout slots.
+        </p>
+      </div>
+
+      <!-- Google Sign-In Primary -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <button type="button" data-component-id="button-google" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-on-surface text-surface px-gutter-lg py-3 rounded font-label text-label-lg hover:bg-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="h-px flex-1 bg-outline-variant"></span>
+          <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Or Gmail OTP</span>
+          <span class="h-px flex-1 bg-outline-variant"></span>
+        </div>
+
+        <!-- Step Switcher -->
+        <div role="tablist" aria-label="Gmail OTP step" class="grid grid-cols-2 gap-gutter-xs bg-surface-container-lowest p-1 rounded border border-outline-variant">
+          <button type="button" role="tab" aria-selected="false" onclick="showStep(&#39;email&#39;)" id="tab-email" class="py-2 rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+            1. Enter Gmail
+          </button>
+          <button type="button" role="tab" aria-selected="true" onclick="showStep(&#39;otp&#39;)" id="tab-otp" class="py-2 rounded-sm font-label text-label-md bg-secondary-container text-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">
+            2. Verify OTP
+          </button>
+        </div>
+
+        <!-- Step 1: Gmail Email -->
+        <form id="step-email" class="hidden flex-col gap-gutter-md" onsubmit="event.preventDefault(); showStep(&#39;otp&#39;);">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Gmail address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" value="rohan.deshmukh@gmail.com" placeholder="you@gmail.com" inputmode="email" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline rounded pl-10 pr-gutter-md py-2.5 text-body-md focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+            </div>
+            <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Only @gmail.com addresses receive instant OTPs.</span>
+          </label>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-3 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+            <span data-design-text-token="label-lg">Send 6-Digit OTP</span>
+          </button>
+        </form>
+
+        <!-- Step 2: 6-Digit Gmail OTP -->
+        <form id="step-otp" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-secondary-container text-title-md" aria-hidden="true">mark_email_read</span>
+              <span class="text-body-sm text-on-surface truncate" data-design-text-token="body-sm">Code sent to rohan.deshmukh@gmail.com</span>
+            </div>
+            <button type="button" onclick="showStep(&#39;email&#39;)" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">Edit</button>
+          </div>
+
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-label text-label-md text-on-surface mb-gutter-xs" data-design-text-token="label-md">6-digit Gmail OTP</legend>
+            <div class="grid grid-cols-6 gap-gutter-sm">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4" class="h-12 text-center font-mono text-mono-md bg-surface-container-lowest text-on-surface border border-outline rounded focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8" class="h-12 text-center font-mono text-mono-md bg-surface-container-lowest text-on-surface border border-outline rounded focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" value="2" class="h-12 text-center font-mono text-mono-md bg-surface-container-lowest text-on-surface border border-outline rounded focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" value="9" class="h-12 text-center font-mono text-mono-md bg-surface-container-lowest text-on-surface border border-outline rounded focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" value="1" class="h-12 text-center font-mono text-mono-md bg-surface-container-lowest text-on-surface border border-outline rounded focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" value="7" class="h-12 text-center font-mono text-mono-md bg-surface-container-lowest text-on-surface border border-outline rounded focus:border-focus-ring focus:ring-2 focus:ring-focus-ring focus:outline-none">
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs text-body-sm text-on-surface-variant">
+              <span class="tabular-nums" data-design-text-token="body-sm">Expires in 04:18</span>
+              <button type="button" class="font-label text-label-md text-on-surface underline rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">Resend code</button>
+            </div>
+          </fieldset>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-3 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+            <span data-design-text-token="label-lg">Verify &amp; Continue to Plans</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="text-center text-body-sm text-on-surface-variant">
+      <p data-design-text-token="body-sm">Step 1 of 3 • Sign-In → Select Plan → Book Slot</p>
+    </footer>
+  </div>
+
+  <script>
+    function showStep(step) {
+      var emailForm = document.getElementById('step-email');
+      var otpForm = document.getElementById('step-otp');
+      var tabEmail = document.getElementById('tab-email');
+      var tabOtp = document.getElementById('tab-otp');
+      if (step === 'email') {
+        emailForm.classList.remove('hidden');
+        emailForm.classList.add('flex');
+        otpForm.classList.add('hidden');
+        otpForm.classList.remove('flex');
+        tabEmail.setAttribute('aria-selected', 'true');
+        tabOtp.setAttribute('aria-selected', 'false');
+        tabEmail.className = 'py-2 rounded-sm font-label text-label-md bg-secondary-container text-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring';
+        tabOtp.className = 'py-2 rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring';
+      } else {
+        otpForm.classList.remove('hidden');
+        otpForm.classList.add('flex');
+        emailForm.classList.add('hidden');
+        emailForm.classList.remove('flex');
+        tabOtp.setAttribute('aria-selected', 'true');
+        tabEmail.setAttribute('aria-selected', 'false');
+        tabOtp.className = 'py-2 rounded-sm font-label text-label-md bg-secondary-container text-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring';
+        tabEmail.className = 'py-2 rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring';
+      }
+    }
+  </script>
+
+
+</body></html>

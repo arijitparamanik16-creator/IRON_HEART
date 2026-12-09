@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON HEART — Strength &amp; Conditioning Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B91C1C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#7F1D1D',
+        'on-primary-container': '#FEE2E2',
+        'secondary': '#4B41E1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#2E268A',
+        'on-secondary-container': '#E2DFFF',
+        'tertiary': '#732EE4',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#43188A',
+        'on-tertiary-container': '#EADDFF',
+        'background': '#121317',
+        'on-background': '#F5F2EB',
+        'surface': '#121317',
+        'surface-dim': '#0D0E12',
+        'surface-bright': '#2A2C34',
+        'surface-container-lowest': '#0D0E12',
+        'surface-container-low': '#1A1B20',
+        'surface-container': '#212329',
+        'surface-container-high': '#2B2D35',
+        'surface-container-highest': '#363842',
+        'on-surface': '#F5F2EB',
+        'on-surface-variant': '#C7C2B8',
+        'outline': '#5E606B',
+        'outline-variant': '#33353F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#450A0A',
+        'on-error-container': '#FEE2E2',
+        'focus-ring': '#8582FF',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+          </span>
+          <span class="font-headline text-headline-md tracking-wide uppercase text-on-surface" data-design-text-token="headline-md">IRON HEART</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#programs" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface rounded px-1 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">Training Zones</a>
+          <a href="#plans" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface rounded px-1 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">Prepaid Plans</a>
+          <a href="#hours" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface rounded px-1 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring">Club Hours</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+          <a href="#member-signin" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center shrink-0 bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-2.5 rounded font-label text-label-lg hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+            <span data-design-text-token="label-lg">Member Sign In</span>
+          </a>
+          <a href="#plans" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center shrink-0 bg-primary text-on-primary px-gutter-lg py-2.5 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+            <span data-design-text-token="label-lg">Join IRON HEART</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative border-b border-outline-variant overflow-hidden">
+        <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg z-10">
+            <div class="inline-flex items-center gap-gutter-sm self-start bg-secondary-container text-on-secondary-container px-gutter-md py-1.5 rounded-full">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Indiranagar Flagship • Open 5:00 AM – 11:00 PM</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg uppercase text-on-surface text-balance" data-design-text-token="display-lg">
+              Built for Heavy Iron &amp; Daily Discipline
+            </h1>
+
+            <p class="text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Calibrated power racks, a 25-meter conditioning turf, and capped hourly workout slots so you never wait for a barbell. Sign in with Google, pick a transparent prepaid plan, and book your floor slot in seconds.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#plans" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm shrink-0 bg-primary text-on-primary px-gutter-xl py-3.5 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-lg">View Prepaid Plans</span>
+              </a>
+              <a href="#member-signin" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm shrink-0 bg-secondary text-on-secondary px-gutter-lg py-3.5 rounded font-label text-label-lg hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+                <span data-design-text-token="label-lg">Sign In with Google</span>
+              </a>
+            </div>
+
+            <dl class="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-outline-variant">
+              <div>
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Slot Capacity</dt>
+                <dd class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">20 Athletes / Hr</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Prepaid From</dt>
+                <dd class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹799 / Month</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Floor Area</dt>
+                <dd class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">8,500 Sq. Ft.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="col-span-6">
+            <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTUBYVsYsErDHn1-g970-uwCjQezfHNu2C6b53oylnMC5qh4T6wpfHAfMwkV14G7FYO8km6_Ryc5pT-8-b9WZmfoI4jqqy0rZ6-m-84Xc_Zg1wp4Hn6uPyR5UaalWpAReZ1lWXQV8YTTGT5-FqKY_v1r7XGXu5yrXHeelryzVIXFUuCpKYwS3QgqjdjLiRZdX-svak-5k6Z4a-jNmDHr-_DLKtbcP3Dc6rD5Q0TS6y_YlsUn7lB9MX" alt="IRON HEART main strength floor with matte black power racks and calibrated barbells" class="w-full h-[480px] object-cover">
+              <div class="bg-surface-container-low/95 border-t border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Next Available Slot Today</p>
+                  <p class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">05:30 PM – 06:30 PM • 6 spots remaining</p>
+                </div>
+                <span class="bg-success-container text-on-success-container px-gutter-md py-1 rounded-full font-label text-label-md" data-design-text-token="label-md">Open for Booking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Training Zones -->
+      <section id="programs" class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+        <div class="flex items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div>
+            <h2 class="font-headline text-display-md uppercase text-on-surface" data-design-text-token="display-md">Training Zones</h2>
+            <p class="text-body-lg text-on-surface-variant max-w-prose mt-gutter-xs" data-design-text-token="body-lg">
+              Purpose-built spaces for barbell strength, metabolic conditioning, and guided recovery.
+            </p>
+          </div>
+          <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">NO AUTO-RENEW TRAPS</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <article class="col-span-6 bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoNfXeYePMWug2Yg7pNyArAL1fvHQtToPTiWYCOc6eYyfpjBEeXDOLdd9X_5-_Ng8NGQF9MCFHFTcZe3uDy0QwDubG8kdgNqsKSjJFvk7wiImp6BMK3uNWvnoe3S3VwAu2FbtYf5Z7_VmvB1nbZEIYkySwir0KFrBW9gMYQSRBfDHTeXWN4_n_G64hmvnhUxqs_rhjc1lyXT0O-KplNz0IWT3u3EO3jyiCZ8jsWl8qR6q_1HXPtdjvZ60m" alt="Athlete gripping a knurled steel barbell with chalk on the strength platform" class="w-full h-72 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Strength &amp; Barbell Hall</h3>
+                <span class="bg-tertiary-container text-on-tertiary-container px-gutter-sm py-1 rounded-full font-label text-label-md" data-design-text-token="label-md">10 Power Racks</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Competition-grade Eleiko &amp; Rogue bars, calibrated kilo plates, and dedicated deadlift platforms with chalk stations.
+              </p>
+            </div>
+          </article>
+
+          <article class="col-span-6 bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9jODTtcBS0owV_XojLiTPTl1TKSEyQjOur1mR_PwKoVaRWXyk-PPWyXZJ2sQshaXQLYHbcGMZWpM4eQ3K803eqZSltqS28GVpqUswsqLIlQlPhdMvmapmhBukHMutTmAzZUcN04VkWbFF0XH_DAKLF15kU7W7Vu7m2ep9mhaaHPZvZV_tGZdZmaY8toCpKbCYbHcui5vjRtGY-Ux3h6sRwmA_j7tPm8WkyJ8wdUJbvk_ZFmKs8PSjYMT3sohI" alt="Indoor sprint turf and sled conditioning lane with kettlebells and battle ropes" class="w-full h-72 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Turf &amp; Conditioning Bay</h3>
+                <span class="bg-secondary-container text-on-secondary-container px-gutter-sm py-1 rounded-full font-label text-label-md" data-design-text-token="label-md">25m Sprint Lane</span>
+              </div>
+              <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Prowler sleds, Concept2 rowers, SkiErgs, and cast-iron kettlebells up to 48 kg for high-output intervals.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Prepaid Membership Plans -->
+      <section id="plans" class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 class="font-headline text-display-md uppercase text-on-surface" data-design-text-token="display-md">Full Prepaid Membership Plans</h2>
+          <p class="text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            One upfront payment. Full access to all training zones and daily workout slot booking. Zero hidden fees.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Monthly -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Monthly</h3>
+                <span class="bg-surface-container-high text-on-surface-variant px-gutter-sm py-0.5 rounded-full font-label text-label-md" data-design-text-token="label-md">30 Days</span>
+              </div>
+              <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹799</p>
+              <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full prepaid 30-day pass. Ideal for short stays or trial blocks.</p>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant text-body-sm text-on-surface">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-secondary-container" aria-hidden="true">check</span>Unlimited floor access</li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-secondary-container" aria-hidden="true">check</span>1 daily slot booking</li>
+              </ul>
+            </div>
+            <button type="button" class="w-full inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-3 rounded font-label text-label-lg hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span data-design-text-token="label-lg">Select Monthly</span>
+            </button>
+          </article>
+
+          <!-- Quarterly -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-secondary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Quarterly</h3>
+                <span class="bg-secondary-container text-on-secondary-container px-gutter-sm py-0.5 rounded-full font-label text-label-md" data-design-text-token="label-md">90 Days</span>
+              </div>
+              <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹2,899</p>
+              <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full prepaid 3-month pass with priority morning slot access.</p>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant text-body-sm text-on-surface">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-secondary-container" aria-hidden="true">check</span>All Monthly perks</li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-secondary-container" aria-hidden="true">check</span>1 baseline InBody scan</li>
+              </ul>
+            </div>
+            <button type="button" class="w-full inline-flex items-center justify-center bg-secondary text-on-secondary px-gutter-md py-3 rounded font-label text-label-lg hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span data-design-text-token="label-lg">Select Quarterly</span>
+            </button>
+          </article>
+
+          <!-- Half-yearly -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Half-Yearly</h3>
+                <span class="bg-tertiary-container text-on-tertiary-container px-gutter-sm py-0.5 rounded-full font-label text-label-md" data-design-text-token="label-md">180 Days</span>
+              </div>
+              <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹4,299</p>
+              <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full prepaid 6-month pass for consistent training cycles.</p>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant text-body-sm text-on-surface">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-tertiary-container" aria-hidden="true">check</span>All Quarterly perks</li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-tertiary-container" aria-hidden="true">check</span>2 guest day passes</li>
+              </ul>
+            </div>
+            <button type="button" class="w-full inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant px-gutter-md py-3 rounded font-label text-label-lg hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span data-design-text-token="label-lg">Select Half-Yearly</span>
+            </button>
+          </article>
+
+          <!-- Yearly -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Yearly</h3>
+                <span class="bg-primary text-on-primary px-gutter-sm py-0.5 rounded-full font-label text-label-md" data-design-text-token="label-md">Best Value</span>
+              </div>
+              <p class="font-headline text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">₹5,999</p>
+              <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full prepaid 365-day membership. Lowest per-month rate.</p>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant text-body-sm text-on-surface">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>All Half-Yearly perks</li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>Dedicated locker access</li>
+              </ul>
+            </div>
+            <button type="button" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-3 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span data-design-text-token="label-lg">Select Yearly</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Member Path & Hours -->
+      <section id="hours" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-xl grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-7 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg uppercase text-on-surface" data-design-text-token="headline-lg">Start Training in 3 Minutes</h2>
+            <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Sign in with your Google account or verify via Gmail OTP, choose your prepaid plan (₹799 to ₹5,999), complete UPI/card checkout, and book your first workout slot immediately.
+            </p>
+          </div>
+          <div class="col-span-5 flex justify-end gap-gutter-md">
+            <a href="#member-signin" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-3.5 rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg">Open Member Portal</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-lg text-body-sm text-on-surface-variant">
+        <p data-design-text-token="body-sm">IRON HEART Strength &amp; Conditioning • 100 Feet Road, Indiranagar, Bengaluru</p>
+        <p class="tabular-nums" data-design-text-token="body-sm">Mon–Sun • 05:00 AM – 11:00 PM</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
