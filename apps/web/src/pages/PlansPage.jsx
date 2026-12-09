@@ -10,7 +10,7 @@ import { MEMBERSHIP_PLANS } from '../data/fixtures';
 
 export default function PlansPage() {
   const { user } = useAuth();
-  const storageKey = `iron-heart-order:${user.email}`;
+  const storageKey = `iron-heart-order:${user.email ?? user.phone}`;
   const [selectedCode, setSelectedCode] = useState(MEMBERSHIP_PLANS[1].code);
   const [checkoutState, setCheckoutState] = useState('idle');
   const [orderId, setOrderId] = useState(() => sessionStorage.getItem(storageKey));
@@ -133,7 +133,7 @@ export default function PlansPage() {
         currency: order.currency,
         name: 'IRON HEART',
         description: selectedPlan.name + ' membership (test)',
-        prefill: { email: user.email, name: user.name },
+        prefill: { email: user.email ?? undefined, contact: user.phone ?? undefined, name: user.name },
         retry: { enabled: false },
         modal: {
           ondismiss: () => finish(() => cancelOrder(order.orderId)),

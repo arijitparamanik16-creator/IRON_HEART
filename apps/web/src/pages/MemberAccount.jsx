@@ -77,7 +77,7 @@ export default function MemberAccount() {
           <dl className="mt-gutter-md grid gap-gutter-md sm:grid-cols-3">
             {[
               ['Name', user.name],
-              ['Email', user.email],
+              ['Email', user.email ?? '—'],
               ['Phone number', user.phone || 'Not provided'],
             ].map(([label, value]) => (
               <div key={label} className="min-w-0 rounded border border-outline-variant bg-surface-container-low p-3">

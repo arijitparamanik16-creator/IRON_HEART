@@ -169,7 +169,7 @@ export function PortalShell({ children, wide = false }) {
             )}
             <div className="min-w-0">
               <p className="font-title text-title-md text-on-surface leading-tight truncate">{user.name}</p>
-              <p className="text-body-sm text-on-surface-variant font-mono">{user.email}</p>
+              <p className="text-body-sm text-on-surface-variant font-mono">{user.email ?? user.phone}</p>
             </div>
           </div>
 

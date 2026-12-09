@@ -82,14 +82,10 @@ function fakeDatabase() {
 async function fixture(t, payments = {}) {
   const db = fakeDatabase();
   await db.collection('users').insertOne({ _id: 'google-subject', email: 'tester@gmail.com', name: 'Existing member' });
-  const delivered = [];
   let time = Date.now();
-  let sequence = 100000;
   const server = createApp({
     ...payments,
-    db, origin, pepper: 'test-only-pepper', now: () => time,
-    generateCode: () => String(++sequence),
-    async sendCode(email, code) { delivered.push({ email, code }); },
+    db, origin, now: () => time,
   }).listen(0, '127.0.0.1');
   t.after(() => new Promise(resolve => server.close(resolve)));
   await once(server, 'listening');
@@ -115,84 +111,59 @@ async function fixture(t, payments = {}) {
   }
   const post = (path, body, options) => request(`auth/${path}`, { method: 'POST', body, ...options });
   return {
-    db, delivered, request, post, start: (email = 'tester@gmail.com') => post('signup/start', { email }),
-    complete: (password = testPassword) => post('signup/complete', { name: 'Test Member', phone: '+919876543210', password }),
-    login: (identifier = 'tester@gmail.com', password = testPassword) => post('login', { identifier, password }),
+    db, request, post,
+    signup: (identifier = 'new@example.com', password = testPassword) =>
+      post('signup', { name: 'Test Member', identifier, password }),
+    login: (identifier = 'new@example.com', password = testPassword) => post('login', { identifier, password }),
     advance: minutes => { time += minutes * 60_000; },
     cookie: name => cookies.get(name),
-    verify: (code = delivered.at(-1)?.code, options) => post('otp/verify', { code }, options),
   };
 }
 
-test('signup requires email proof and password setup before issuing a session', async t => {
+test('email signup starts a session and the member can sign in again after expiry', async t => {
   const f = await fixture(t);
   assert.equal((await f.request('health')).status, 200);
-  assert.equal((await f.start('invalid')).status, 400);
-  assert.equal((await f.complete()).status, 401);
-  const result = await f.start('new@example.com');
-  assert.equal(result.status, 200);
-  assert.equal(result.body.email, 'new@example.com');
-  assert.match(result.setCookies[0], /HttpOnly.*SameSite=Lax/);
-  assert.equal(f.delivered[0].email, 'new@example.com');
-  assert.equal((await f.verify(f.delivered[0].code, { cookie: '' })).status, 401);
-  assert.equal((await f.verify()).body.verified, true);
-  assert.equal(f.cookie('ih_session'), undefined);
-  assert.equal((await f.request('portal/me')).status, 401);
-  const password = 't4#pQ';
-  assert.equal((await f.complete('abcd')).status, 400);
-  const created = await f.complete(password);
+  assert.equal((await f.signup('invalid')).status, 400);
+  assert.equal((await f.signup('new@example.com', 'abcd')).status, 400);
+  assert.equal((await f.signup('tester@gmail.com')).status, 409);
+  const created = await f.signup('NEW@example.com');
   assert.equal(created.status, 200);
-  assert.equal(created.body.user.phone, '+919876543210');
+  assert.match(created.setCookies[0], /HttpOnly.*SameSite=Lax/);
+  assert.equal(created.body.user.email, 'new@example.com');
   assert.equal(created.body.user.passwordHash, undefined);
   const account = await f.db.collection('users').findOne({ email: 'new@example.com' });
-  assert.ok(account.passwordHash && account.passwordHash !== password);
+  assert.ok(account.passwordHash && account.passwordHash !== testPassword);
+  assert.equal(account.emailVerifiedAt, undefined);
+  assert.equal((await f.request('portal/me')).status, 200);
+  f.advance(7 * 24 * 60);
+  assert.equal((await f.request('portal/me')).status, 401);
+  assert.equal((await f.login('NEW@example.com')).status, 200);
+});
+
+test('multiple members can sign up with only a phone number', async t => {
+  const f = await fixture(t);
+  const created = await f.signup('9876543210');
+  assert.equal(created.status, 200);
+  assert.equal(created.body.user.email, null);
+  assert.equal(created.body.user.phone, '+919876543210');
   assert.equal((await f.post('logout')).status, 204);
+  assert.equal((await f.signup('+91 98765 43210')).status, 409);
   assert.equal((await f.login('9876543210', 'wrong')).status, 401);
-  assert.equal((await f.login('9876543210', password)).status, 200);
+  assert.equal((await f.login('9876543210')).status, 200);
   assert.equal((await f.post('logout')).status, 204);
-  assert.equal((await f.login('NEW@example.com', password)).status, 200);
-});
-
-test('expired, superseded, and concurrently replayed codes fail', async t => {
-  const f = await fixture(t);
-  await f.start();
-  const oldCode = f.delivered[0].code;
-  const preAuth = f.cookie('ih_pre_auth');
-  assert.equal((await f.post('otp/resend')).status, 429);
-  f.advance(10);
-  assert.equal((await f.verify(oldCode)).status, 410);
-  assert.equal((await f.post('otp/resend')).status, 200);
-  assert.equal((await f.verify(oldCode)).status, 422);
-  const code = f.delivered.at(-1).code;
-  const attempts = await Promise.all([f.verify(code, { cookie: preAuth }), f.verify(code, { cookie: preAuth })]);
-  assert.equal(attempts.filter(response => response.status === 200).length, 1);
-  assert.equal((await f.verify(code, { cookie: preAuth })).status, 401);
-});
-
-test('five failures lock a challenge, including resend', async t => {
-  const f = await fixture(t);
-  await f.start();
-  for (let remaining = 4; remaining >= 0; remaining--) {
-    const result = await f.verify('000000');
-    assert.equal(result.status, 422);
-    assert.equal(result.body.attemptsRemaining, remaining);
-  }
-  f.advance(1);
-  assert.equal((await f.verify()).status, 429);
-  assert.equal((await f.post('otp/resend')).status, 429);
+  assert.equal((await f.signup('9876543211')).status, 200);
 });
 
 test('retired admin endpoint stays unavailable and logout revokes the old cookie', async t => {
   const f = await fixture(t);
-  assert.equal((await f.post('signup/start', { email: 'tester@gmail.com' }, { headers: { Origin: 'https://elsewhere.test' } })).status, 403);
-  await f.start();
-  assert.equal((await f.verify()).status, 200);
-  assert.equal((await f.complete()).status, 200);
+  assert.equal((await f.post('signup', { identifier: 'new@example.com' }, { headers: { Origin: 'https://elsewhere.test' } })).status, 403);
+  assert.equal((await f.signup()).status, 200);
   const cookie = f.cookie('ih_session');
-  assert.equal((await f.request('auth/me')).body.user.email, 'tester@gmail.com');
+  assert.equal((await f.request('auth/me')).body.user.email, 'new@example.com');
   assert.equal((await f.request('portal/me')).status, 200);
   assert.equal((await f.request('admin/access')).status, 404);
-  await f.db.collection('users').updateOne({ _id: 'google-subject' }, { $set: { role: 'admin' } });
+  const member = await f.db.collection('users').findOne({ email: 'new@example.com' });
+  await f.db.collection('users').updateOne({ _id: member._id }, { $set: { role: 'admin' } });
   assert.equal((await f.request('admin/access')).status, 404);
   assert.equal((await f.request('auth/me')).body.user.role, undefined);
   assert.equal((await f.post('logout', undefined, { headers: { 'X-IRON-HEART-CSRF': '0' } })).status, 403);
@@ -202,11 +173,12 @@ test('retired admin endpoint stays unavailable and logout revokes the old cookie
   assert.equal((await f.request('admin/access', { cookie })).status, 404);
 });
 
-test('send rate limit applies across new challenges for the same email', async t => {
+test('signup rate limit applies to repeated attempts with the same identifier', async t => {
   const f = await fixture(t);
-  for (let count = 0; count < 5; count++) assert.equal((await f.start()).status, 200);
-  assert.equal((await f.start()).status, 429);
-  assert.equal(f.delivered.length, 5);
+  assert.equal((await f.signup()).status, 200);
+  assert.equal((await f.post('logout')).status, 204);
+  for (let count = 0; count < 4; count++) assert.equal((await f.signup()).status, 409);
+  assert.equal((await f.signup()).status, 429);
 });
 
 test('Razorpay uses server prices, verifies capture, and activates an order only once', async t => {
@@ -229,9 +201,7 @@ test('Razorpay uses server prices, verifies capture, and activates an order only
   });
   const post = (path, body, options) => f.request(path, { method: 'POST', body, ...options });
   assert.equal((await post('payments/create-order', { planCode: 'monthly' })).status, 401);
-  await f.start();
-  await f.verify();
-  await f.complete();
+  assert.equal((await f.signup()).status, 200);
   const order = await post('payments/create-order', { planCode: 'monthly', amount: 1 });
   assert.equal(order.status, 201);
   assert.equal(order.body.amountPaise, 79900);
@@ -273,13 +243,12 @@ test('Razorpay live keys are disabled and IST month-end expiry is clamped', () =
 test('transaction history requires a session and paginates only the member’s own orders', async t => {
   const f = await fixture(t);
   assert.equal((await f.request('payments/history')).status, 401);
-  await f.start();
-  await f.verify();
-  await f.complete();
+  assert.equal((await f.signup()).status, 200);
   const orders = f.db.collection('payments');
+  const member = await f.db.collection('users').findOne({ email: 'new@example.com' });
   const sample = { name: 'Monthly', amountPaise: 79900, currency: 'INR', status: 'captured' };
   for (let index = 0; index < 11; index++) {
-    await orders.insertOne({ ...sample, _id: 'order_' + index, userId: 'google-subject',
+    await orders.insertOne({ ...sample, _id: 'order_' + index, userId: member._id,
       createdAt: new Date(index * 1000), refunds: index === 10 ? [{ amount: 1000 }] : [] });
   }
   await orders.insertOne({ ...sample, _id: 'order_private', userId: 'another-member', createdAt: new Date() });

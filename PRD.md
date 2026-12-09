@@ -16,7 +16,7 @@
 **IRON HEART** is a web application for a single-location gym that serves prospective and active members through two integrated experiences:
 
 1. **Public Landing Page:** Introduces the IRON HEART brand, showcases the four prepaid membership plans, shares gym highlights/schedule overview, and routes visitors into Member Sign-In.
-2. **Member Portal:** Allows members to sign up with email OTP and sign in with a password and their email or optional phone, purchase a prepaid membership via Razorpay Standard Checkout, view their active plan and dates, book and cancel individual workout slots, and read gym announcements.
+2. **Member Portal:** Allows members to sign up and sign in with an email address or phone number and password, purchase a prepaid membership via Razorpay Standard Checkout, view their active plan and dates, book and cancel individual workout slots, and read gym announcements.
 
 ### Tech Stack & Design Workflow
 - **Design:** Google Stitch for responsive screens and key UI states; export approved screens and `DESIGN.md` into the project before coding the UI.
@@ -24,7 +24,6 @@
 - **Backend:** Node.js + Express (REST API).
 - **Database:** MongoDB Atlas (with atomic operations/transactions for slot capacity and webhook idempotency).
 - **Third-Party Integrations:**
-  - **Transactional Email Provider:** (e.g., Resend, Postmark, or Brevo) for delivering 6-digit one-time verification codes (OTPs).
   - **Razorpay Standard Checkout & Webhooks:** INR payment collection, payment verification, and refund tracking.
 
 ---
@@ -40,7 +39,7 @@
 ### Measurable MVP Success Indicators
 - 100% of active memberships are backed by a verified, captured Razorpay payment record.
 - Zero overbooked workout slots (concurrent bookings for the last seat never exceed configured slot capacity).
-- Zero accounts without verified email accessing the Member Portal.
+- Zero portal requests succeed without a valid member session.
 - Payment state stays consistent between frontend checkout callbacks and backend Razorpay webhooks (no duplicate activations or missed activations).
 
 ---
@@ -60,7 +59,7 @@
 ### In Scope (MVP)
 - Single gym location operating in INR (`₹`).
 - Public Landing Page with brand overview, transparent 4-tier pricing, and sign-in entry.
-- Member authentication uses email OTP for signup, password sign-in by email or optional phone, and a server-managed cookie for session restoration.
+- Member authentication uses an email address or phone number and password for signup and sign-in, and a server-managed cookie for session restoration.
 - Four fixed prepaid plans (manual renewal, calendar-month durations):
   - **Monthly** — ₹799 for 1 month
   - **Quarterly** — ₹2,899 for 3 months
@@ -84,9 +83,9 @@
 
 ### Journey A: Public Visitor → Verified Member → Active Membership → Slot Booking (Member Portal)
 1. **Landing & Discovery:** A visitor opens the IRON HEART Public Landing Page, reviews gym facilities and the four prepaid plans (₹799 to ₹5,999), and clicks **Join / Member Sign-In**.
-2. **Signup:** The visitor enters their email and receives a six-digit OTP.
-3. **Email Verification:** After verifying the code, the visitor sets a name, password, and optional phone.
-4. **Portal Entry:** Credential setup creates a session. Returning members can use their password or a valid session cookie.
+2. **Signup:** The visitor enters their name, email address or phone number, and password.
+3. **Account Creation:** The server validates the contact and creates the account.
+4. **Portal Entry:** Account creation starts a session. Returning members can use their password or a valid session cookie.
 5. **Plan Selection & Payment:** Because the member has no active plan, the portal highlights the four membership plans. The member selects e.g. **Quarterly — ₹2,899 for 3 months** and clicks **Pay Now**.
 6. **Razorpay Checkout:**
    - The backend creates a Razorpay Order using the server-side plan price (`289900` paise) and records a `pending` payment.
@@ -102,11 +101,11 @@
 ### 6.1 Public Landing Page
 - **FR-01:** The application shall provide a responsive Public Landing Page displaying IRON HEART branding, value proposition, gym overview, the four prepaid membership plans with exact INR prices and durations, and a clear CTA to open the Member Portal sign-in flow.
 
-### 6.2 Member Authentication and Email Verification
-- **FR-02:** Signup requires a valid, single-use email OTP.
-- **FR-03:** After verification, the member sets a name and password, with an optional phone number for sign-in.
+### 6.2 Member Authentication
+- **FR-02:** Signup requires a valid email address or phone number.
+- **FR-03:** Signup requires a name and password.
 - **FR-04:** Portal access requires completed signup, valid password sign-in, or a valid server-managed session.
-- **FR-05:** Enforce OTP expiry, resend cooldown, rate limits, and the five-attempt limit.
+- **FR-05:** Rate-limit signup and password sign-in.
 
 ### 6.3 Membership Plans & Razorpay Checkout
 - **FR-06:** The Member Portal shall display the four prepaid membership plans strictly as:
@@ -138,7 +137,7 @@ Design all screens responsively (mobile `375px`+ and desktop `1280px`+) in **Goo
 | Area | Screen / View Name | Key Elements & Required UI States |
 | :--- | :--- | :--- |
 | **Public** | **Public Landing Page (`/`)** | Hero section (IRON HEART brand, CTA), gym highlights, 4 prepaid plan cards (₹799 / ₹2,899 / ₹4,299 / ₹5,999), basic hours/location info, Sign-In button. States: Default, Mobile nav open. |
-| **Auth** | **Signup and Sign-In (`/signup`, `/verify-otp`, `/login`)** | OTP verification, credential setup, and password sign-in. |
+| **Auth** | **Signup and Sign-In (`/signup`, `/login`)** | Account creation and password sign-in. |
 | **Member Portal** | **Member Dashboard (`/portal`)** | Current Plan card (plan name, Active/Expired/None badge, start & expiry dates in IST), Quick CTA to Buy/Renew, Upcoming Bookings summary, Gym Announcements feed (newest first). States: No Plan (onboarding prompt), Active Plan, Expired Plan, Empty bookings, Empty announcements. |
 | **Member Portal** | **Membership Plans & Checkout (`/portal/plans`)** | All 4 plans with full price & duration, comparison badges, "Pay with Razorpay" button, Razorpay modal trigger, payment status banner/modal. States: Ready, Pending/Verifying, Success (activated), Failed (with retry), Cancelled (dismissed modal). |
 | **Member Portal** | **Workout Slot Booking (`/portal/book`)** | Date picker (IST, showing closed dates disabled), time slot grid/list with remaining seats badge, booking confirmation modal/bar, upcoming bookings list with Cancel button (disabled/explained after cutoff). States: Loading slots, Closed date notice, Slot full (`0 seats left`), Active-membership-required gate, Booking confirmed, Cancellation confirmed, Cutoff passed error. |
@@ -169,9 +168,7 @@ Design all screens responsively (mobile `375px`+ and desktop `1280px`+) in **Goo
 6. **Cancellation Cutoff:**
    - A member can cancel a `confirmed` booking only when `nowUtc <= slotStartUtc - (cancellationCutoffMinutes * 60_000)`.
    - After the cutoff, the API rejects cancellation with `400/409` and a clear message.
-7. **OTP Lifecycle:**
-   - Valid for a short window (e.g., 10 minutes), single-use, invalidated immediately upon successful verification or when a newer OTP is issued for the same user, and locked after max failed attempts (e.g., 5 attempts).
-8. **Announcement Visibility:**
+7. **Announcement Visibility:**
    - Only `status === 'published'` announcements are visible in the Member Portal, sorted by `publishedAt` descending (newest first).
    - Unpublishing sets `status` back to `draft` (or `unpublished`) and immediately hides the announcement from the Member Portal.
 
@@ -186,24 +183,14 @@ Stores members.
 - `_id`: ObjectId
 - `phone`: Optional unique normalized phone identifier.
 - `passwordHash`: Salted password hash. Omitted from all account responses.
-- `email`: String (unique, lowercase, indexed) — verified email address
+- `email`: Optional unique lowercase email identifier.
 - `name`: String
 - `avatarUrl`: String (optional)
-- `otpVerifiedAt`: Date (nullable — tracks last verified login session or per-login verification)
 - `createdAt`: Date
 - `updatedAt`: Date
 
-### 9.2 `otp_challenges`
-Stores active OTP verification challenges (TTL indexed for automatic cleanup).
-- `_id`: ObjectId
-- `userId`: ObjectId (ref `users`, indexed)
-- `email`: String (lowercase)
-- `codeHash`: String (SHA-256 or bcrypt/HMAC hash of the 6-digit OTP; never store plaintext)
-- `attempts`: Number (default `0`)
-- `maxAttempts`: Number (default `5`)
-- `usedAt`: Date (nullable)
-- `expiresAt`: Date (TTL index `{ expiresAt: 1 }, { expireAfterSeconds: 0 }`)
-- `createdAt`: Date
+### 9.2 `sessions`
+Stores an opaque session token digest, the member ID, and a `deleteAt` expiry timestamp with a TTL index.
 
 ### 9.3 `membership_plans` (or server config + synced collection)
 Canonical catalog of the four prepaid plans.
@@ -321,11 +308,10 @@ Ensures Razorpay webhooks are strictly idempotent.
 ## 10. Security Requirements
 
 1. **Signup and Password Sign-In**
-   - Verify email before setting credentials. A phone number is an optional login alias.
+   - Use an email address or phone number as the signup and sign-in identifier.
    - Store salted scrypt password hashes. Rate-limit sign-in by IP and identifier and return generic invalid-credentials errors.
 2. **Session Gate**
-   - Issue an opaque HTTP-only, SameSite=Lax session cookie after successful setup or password sign-in. Require Secure cookies in production and revoke the session on logout.
-   - Use keyed OTP hashes and enforce expiration, single use, and attempt limits.
+   - Issue an opaque HTTP-only, SameSite=Lax session cookie after successful signup or password sign-in. Require Secure cookies in production and revoke the session on logout.
 
 3. **Server-Side Authorization (RBAC):**
    - Protected APIs require a verified member session. Bookings and payment history are scoped to the signed-in account.
@@ -335,8 +321,8 @@ Ensures Razorpay webhooks are strictly idempotent.
    - Verify Razorpay webhook signatures using the **raw request body** and `RAZORPAY_WEBHOOK_SECRET` with constant-time comparison.
    - Record processed `webhook_events` with a unique index on `eventId` (and unique index on `memberships.paymentId`) so duplicate or out-of-order webhooks are safe.
 5. **General API & Data Hardening:**
-   - Use Helmet security headers, strict CORS allowlist (frontend origin only), Express rate limiting on auth/OTP/payment endpoints, and schema validation (e.g., Zod or Joi) on all inputs.
-   - Never log secrets, OTP codes, full tokens, or Razorpay secrets. Keep all secrets in environment variables (`.env`, never committed to Git).
+   - Use Helmet security headers, strict CORS allowlist (frontend origin only), Express rate limiting on auth and payment endpoints, and schema validation (e.g., Zod or Joi) on all inputs.
+   - Never log secrets or full tokens. Keep all secrets in environment variables (`.env`, never committed to Git).
 
 ---
 
@@ -347,7 +333,7 @@ Ensures Razorpay webhooks are strictly idempotent.
 ### Milestone 1: Stitch Design
 - **Goal:** Create the visual blueprint and design system before writing application code.
 - **What to do:**
-  1. Open **Google Stitch** and design responsive screens (mobile + desktop) for every view in **Section 7 (Screen Inventory)**: Public Landing Page, Sign-In & OTP screens, Member Portal (Dashboard, Plans/Checkout states, Slot Booking), and Account with transaction history.
+  1. Open **Google Stitch** and design responsive screens (mobile + desktop) for every view in **Section 7 (Screen Inventory)**: Public Landing Page, Sign-In and Signup screens, Member Portal (Dashboard, Plans/Checkout states, Slot Booking), and Account with transaction history.
   2. Include key states (empty, loading, payment pending/failed/cancelled, slot full, draft vs. published announcement).
   3. Export the approved screens and `DESIGN.md` into your IRON HEART project folder for Google Antigravity.
 - **Done when:** All screens in Section 7 are approved in Google Stitch and `DESIGN.md` is saved in the project.
@@ -361,9 +347,9 @@ Ensures Razorpay webhooks are strictly idempotent.
   - Build the responsive Public Landing Page following `DESIGN.md`, showing the 4 plans (₹799, ₹2,899, ₹4,299, ₹5,999).
 - **Done when:** Both frontend and backend run locally, `/api/health` confirms MongoDB Atlas connection, and the Public Landing Page renders cleanly on mobile and desktop.
 
-### Milestone 3: Email Signup and Password Sign-In
-- **Goal:** Verify email on signup and support password sign-in by email or an optional phone number.
-- **Done when:** Valid setup or credentials issue a session, existing members can set a password using their original email, and expired or reused codes are rejected.
+### Milestone 3: Signup and Password Sign-In
+- **Goal:** Support signup and password sign-in by email or phone number.
+- **Done when:** Signup and valid credentials issue a session. Expired sessions require sign-in again.
 
 ### Milestone 4: Razorpay Test Mode (Plans, Checkout & Webhooks)
 - **Goal:** Let verified members buy any of the four prepaid memberships in Razorpay Test Mode and handle all payment states safely.
@@ -398,14 +384,14 @@ Ensures Razorpay webhooks are strictly idempotent.
 
 ## 12. Acceptance Criteria (Testable)
 
-### 12.1 Authentication & Expired / Reused OTPs
-- **AC-01 (Email Verification):** Signup sends a code to a valid email address and rejects malformed addresses.
-- **AC-02 (Portal Gate):** OTP dispatch and verification alone cannot open the portal. Successful password setup or sign-in creates a session.
-- **AC-03 (Expired OTP):** Given an OTP whose `expiresAt` is in the past, submitting that OTP returns `400/401` (`"Verification code expired"`), does not issue a session cookie, and keeps portal access blocked.
-- **AC-04 (Reused OTP):** Given a user successfully verifies OTP `123456` once, submitting `123456` a second time (in the same or a new login attempt) fails with `400/401` (`"Invalid or already used verification code"`).
+### 12.1 Authentication and Session Expiry
+- **AC-01 (Signup):** A valid email or phone number and password create an account. Invalid or duplicate identifiers are rejected.
+- **AC-02 (Portal Gate):** Successful signup or sign-in starts a session.
+- **AC-03 (Expired Session):** An expired cookie cannot open the portal. Valid credentials start a new session.
+- **AC-04 (Logout):** Signing out revokes the session.
 
 ### 12.2 Member Access Restrictions
-- **AC-05 (No Active Membership Booking Block):** Given an OTP-verified member with no membership or an expired membership (`expiresAt <= now`), calling `POST /api/bookings` returns `403 Forbidden` (`"Active membership required to book slots"`) and creates no booking record.
+- **AC-05 (No Active Membership Booking Block):** Given an signed-in member with no membership or an expired membership (`expiresAt <= now`), calling `POST /api/bookings` returns `403 Forbidden` (`"Active membership required to book slots"`) and creates no booking record.
 
 ### 12.3 Server-Side Pricing & Checkout States
 - **AC-07 (Server-Side Pricing Tamper Test):** Given a client submits `POST /api/payments/create-order` with `planCode: "yearly"` and a tampered price (e.g., `amount: 100`), the backend either rejects the mismatched payload or ignores the client price and creates the Razorpay Order for **599900 paise (₹5,999)** from the server catalog.
@@ -442,5 +428,4 @@ These items must be decided by the gym owner / technical lead before or during t
 | **OD-5** | **Plan Purchase Eligibility** | When can a member buy another plan? | Members may browse plans at any time. Checkout becomes available after the current membership expires. | Milestone 4 |
 | **OD-6** | **Calendar-Month Expiry Boundary** | Exact moment a membership expires in `Asia/Kolkata`: end of the expiry calendar day (`23:59:59 IST`) vs. exact purchase time-of-day. | End of expiry day (`23:59:59.999 Asia/Kolkata`, stored in UTC). | Milestone 4 |
 | **OD-7** | **Refund Impact on Active Membership** | When a Razorpay refund is processed for a payment, should the linked membership automatically become `cancelled`/`revoked` (and cancel future bookings)? | Yes — full processed refund revokes the linked membership. Automatic cancellation of future bookings is a follow-up. | Milestone 4 / 6 |
-| **OD-9** | **Identity** | Verified email, password, and optional phone. | Resend verifies email during signup. | Milestone 3 |
-| **OD-10** | **OTP Policy & Email Provider** | OTP expiry (`5` vs `10` mins), resend cooldown (`30s` vs `60s`), and provider (Resend vs Postmark vs Brevo). | `10` min expiry, `60s` resend cooldown, max `5` attempts; **Resend** (simple Node SDK + high deliverability). | Milestone 3 |
+| **OD-9** | **Identity** | Email address or phone number and password. | Credentials create a member session. | Milestone 3 |

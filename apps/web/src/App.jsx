@@ -28,7 +28,6 @@ export default function App() {
           <Route path="/" element={<HomeRoute />} />
           <Route path="/login" element={<LoginPage key="login" />} />
           <Route path="/signup" element={<LoginPage key="signup" mode="signup" />} />
-          <Route path="/verify-otp" element={<LoginPage key="verify" mode="verify" />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/portal" element={<MemberDashboard />} />

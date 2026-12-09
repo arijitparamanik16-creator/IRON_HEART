@@ -2,10 +2,7 @@ import { createApp } from './app.js';
 import { connect, prepare } from './db.js';
 import { buildGateway } from './payments.js';
 
-const { MONGODB_URI, OTP_PEPPER, EMAIL_PROVIDER_API_KEY, EMAIL_FROM_ADDRESS,
-  CLIENT_ORIGIN = 'http://localhost:5173', PORT = 3001, NODE_ENV } = process.env;
-const missing = Object.entries({ MONGODB_URI, OTP_PEPPER, EMAIL_PROVIDER_API_KEY, EMAIL_FROM_ADDRESS })
-  .filter(([, value]) => !value?.trim()).map(([name]) => name);
+const { MONGODB_URI, CLIENT_ORIGIN = 'http://localhost:5173', PORT = 3001, NODE_ENV } = process.env;
 
 class StartupError extends Error {}
 
@@ -33,8 +30,7 @@ function atlasStartupMessage(error) {
 }
 
 async function main() {
-  if (missing.length) throw new StartupError(`Missing API variables: ${missing.join(', ')}`);
-  if (Buffer.byteLength(OTP_PEPPER) < 32) throw new StartupError('OTP_PEPPER must be at least 32 bytes.');
+  if (!MONGODB_URI?.trim()) throw new StartupError('Missing API variable: MONGODB_URI');
   if (!validClientOrigin()) {
     throw new StartupError('CLIENT_ORIGIN must be the exact frontend origin without a path or trailing slash. Production requires HTTPS.');
   }
@@ -52,21 +48,9 @@ async function main() {
   }
 
   const app = createApp({
-    db, origin: CLIENT_ORIGIN, pepper: OTP_PEPPER, secure: NODE_ENV === 'production',
+    db, origin: CLIENT_ORIGIN, secure: NODE_ENV === 'production',
     gateway: buildGateway(process.env.RAZORPAY_KEY_ID, process.env.RAZORPAY_KEY_SECRET),
     webhookSecret: process.env.RAZORPAY_KEY_ID?.startsWith('rzp_test_') ? process.env.RAZORPAY_WEBHOOK_SECRET : undefined,
-    async sendCode(email, code) {
-      const response = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${EMAIL_PROVIDER_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: EMAIL_FROM_ADDRESS, to: [email], subject: 'Verify your IRON HEART email',
-          text: `Your IRON HEART code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
-        }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok) throw new Error('Email provider rejected the request');
-    },
   });
 
   const host = NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1';

@@ -14,15 +14,24 @@ export async function connect(uri) {
 }
 
 export async function prepare(db) {
+  const users = db.collection('users');
   await Promise.all([
     prepareBooking(db),
-    ...['otp_challenges', 'sessions', 'auth_limits'].map(name =>
+    ...['sessions', 'auth_limits'].map(name =>
       db.collection(name).createIndex({ deleteAt: 1 }, { expireAfterSeconds: 0 })
     ),
-    db.collection('users').createIndex({ email: 1 }, { unique: true, name: 'unique_member_email' }),
-    db.collection('users').createIndex({ phone: 1 }, { unique: true, partialFilterExpression: { phone: { $type: 'string' } } }),
+    users.createIndex({ email: 1 }, {
+      unique: true, name: 'unique_member_email_present', partialFilterExpression: { email: { $type: 'string' } },
+    }),
+    users.createIndex({ phone: 1 }, { unique: true, partialFilterExpression: { phone: { $type: 'string' } } }),
     db.collection('payments').createIndex({ userId: 1, status: 1, capturedAt: -1 }),
     db.collection('payments').createIndex({ userId: 1, createdAt: -1, _id: -1 }),
     db.collection('payments').createIndex({ paymentId: 1 }, { unique: true, sparse: true }),
   ]);
+  // The previous index allowed only one account without an email.
+  try {
+    await users.dropIndex('unique_member_email');
+  } catch (error) {
+    if (error.code !== 27) throw error;
+  }
 }
