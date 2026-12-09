@@ -54,7 +54,7 @@ export default function MemberDashboard() {
                     src={photo}
                     alt=""
                     fetchPriority={index === 0 ? "high" : undefined}
-                    className="h-full w-full shrink-0 object-cover object-[65%_43%]"
+                    className="h-full w-full shrink-0 object-cover object-[65%_top]"
                   />
                 ),
               )}
