@@ -39,7 +39,8 @@ async function main() {
     },
   });
 
-  const server = app.listen(Number(PORT), '127.0.0.1', () => console.log(`IRON HEART API listening on port ${PORT}`));
+  const host = NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1';
+  const server = app.listen(Number(PORT), host, () => console.log(`IRON HEART API listening on port ${PORT}`));
   for (const signal of ['SIGINT', 'SIGTERM']) {
     process.once(signal, () => server.close(() => client.close()));
   }
